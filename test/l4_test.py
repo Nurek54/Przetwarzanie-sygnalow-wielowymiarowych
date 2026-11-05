@@ -29,19 +29,26 @@ ax1[0, 1].set_title('Konwolucja scipy')
 def korelacja(obraz, jadro):
     wysokosc = obraz.shape[0]
     szerokosc = obraz.shape[1]
-    r = jadro.shape[0] // 2         # "promien" jadra: dla 3x3 -> 1, dla 7x7 -> 3
+    rozmiar = jadro.shape[0]        # 3 dla 3x3, 7 dla 7x7
+    r = rozmiar // 2                # 1 dla 3x3, 3 dla 7x7
 
     wynik = obraz.copy()            # piksele krawedziowe zostaja oryginalne
 
+    # petle po pikselach obrazu (bez krawedzi)
     for i in range(r, wysokosc - r):
         for j in range(r, szerokosc - r):
-            # kawalek obrazu tej samej wielkosci co jadro, srodek w (i, j)
-            fragment = obraz[i - r:i + r + 1, j - r:j + r + 1]
-            # mnozymy element po elemencie i dodajemy wszystko
-            wynik[i, j] = np.sum(fragment * jadro)
+
+            suma = 0
+
+            # petle po elementach jadra
+            for a in range(rozmiar):
+                for b in range(rozmiar):
+                    piksel = obraz[i - r + a, j - r + b]
+                    suma = suma + piksel * jadro[a, b]
+
+            wynik[i, j] = suma
 
     return wynik
-
 
 # wlasna konwolucja: to samo co korelacja, ale z jadrem odbitym w pionie i poziomie
 def konwolucja(obraz, jadro):

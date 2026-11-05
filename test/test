@@ -1,0 +1,17 @@
+def korelacja(obraz, jadro):
+    wysokosc = obraz.shape[0]
+    szerokosc = obraz.shape[1]
+    r = jadro.shape[0] // 2         # 1 dla 3x3, 3 dla 7x7
+
+    wynik = obraz.copy()            # piksele krawedziowe zostaja oryginalne
+
+    # petla 1: wiersze, petla 2: kolumny (bez krawedzi)
+    for i in range(r, wysokosc - r):
+        for j in range(r, szerokosc - r):
+            # kawalek obrazu tej samej wielkosci co jadro, srodek w (i, j)
+            fragment = obraz[i - r:i + r + 1, j - r:j + r + 1]
+
+            # mnozymy element po elemencie i dodajemy wszystko
+            wynik[i, j] = np.sum(fragment * jadro)
+
+    return wynik
